@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Plan Fitness Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #0d0d0d;
+    --rojo: #e8382a;
+    --rojo-suave: #ff6b5b;
+    --crema: #f5f0e8;
+    --gris: #2a2a2a;
+    --gris-medio: #444;
+    --gris-claro: #888;
+    --verde: #2ecc71;
+    --amarillo: #f39c12;
+    --azul: #3498db;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--negro);
+    color: var(--crema);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a0a0a 50%, #0d0d0d 100%);
+    border-bottom: 3px solid var(--rojo);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '115→95';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    color: rgba(232,56,42,0.06);
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 90px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span { color: var(--rojo); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--gris-claro);
+    max-width: 560px;
+    margin-bottom: 36px;
+  }
+
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .stat-chip {
+    background: var(--gris);
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 12px 22px;
+    text-align: center;
+  }
+
+  .stat-chip .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--rojo);
+    line-height: 1;
+  }
+
+  .stat-chip .lbl {
+    font-size: 11px;
+    color: var(--gris-claro);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* SECCIONES */
+  .section {
+    padding: 50px 40px;
+    border-bottom: 1px solid #1e1e1e;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    background: var(--rojo);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+    color: var(--crema);
+  }
+
+  /* PRINCIPIOS */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+
+  .principle-card {
+    background: var(--gris);
+    border-left: 3px solid var(--rojo);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+
+  .principle-card .icon { font-size: 22px; margin-bottom: 8px; }
+  .principle-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--crema); }
+  .principle-card p { font-size: 12px; color: var(--gris-claro); line-height: 1.5; }
+
+  /* NOTA IMPORTANTE */
+  .alert-box {
+    background: linear-gradient(135deg, #1a1200, #221500);
+    border: 1px solid var(--amarillo);
+    border-left: 4px solid var(--amarillo);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 30px;
+    font-size: 13px;
+    color: #f0d080;
+    line-height: 1.6;
+  }
+
+  .alert-box strong { color: var(--amarillo); }
+
+  /* DIETA */
+  .day-card {
+    background: var(--gris);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    border: 1px solid #333;
+  }
+
+  .day-header {
+    background: linear-gradient(90deg, #1e1e1e, #2a2a2a);
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-header:hover { background: #282828; }
+
+  .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--rojo-suave);
+  }
+
+  .day-kcal {
+    font-size: 12px;
+    color: var(--gris-claro);
+    background: #1a1a1a;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #3a3a3a;
+  }
+
+  .day-body {
+    padding: 0 22px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.2s;
+  }
+
+  .day-body.open {
+    max-height: 600px;
+    padding: 16px 22px 22px;
+  }
+
+  .meal-row {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    align-items: start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+  }
+
+  .meal-row:last-child { border-bottom: none; }
+
+  .meal-time {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    padding-top: 2px;
+  }
+
+  .meal-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--crema);
+    margin-bottom: 3px;
+  }
+
+  .meal-detail {
+    font-size: 12px;
+    color: var(--gris-claro);
+    line-height: 1.5;
+  }
+
+  .meal-kcal {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--amarillo);
+    white-space: nowrap;
+  }
+
+  .toggle-arrow {
+    font-size: 14px;
+    color: var(--gris-claro);
+    transition: transform 0.3s;
+  }
+
+  .day-header.open .toggle-arrow { transform: rotate(180deg); }
+
+  /* RUTINA */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .workout-card {
+    background: var(--gris);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #333;
+  }
+
+  .workout-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .workout-header.fuerza { background: linear-gradient(90deg, #1a0a0a, #2a1010); border-bottom: 2px solid var(--rojo); }
+  .workout-header.cardio { background: linear-gradient(90deg, #0a1a0a, #102a10); border-bottom: 2px solid var(--verde); }
+  .workout-header.descanso { background: linear-gradient(90deg, #0a0a1a, #10102a); border-bottom: 2px solid var(--azul); }
+
+  .workout-day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+
+  .workout-type-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .fuerza .workout-type-badge { background: rgba(232,56,42,0.2); color: var(--rojo-suave); }
+  .cardio .workout-type-badge { background: rgba(46,204,113,0.2); color: var(--verde); }
+  .descanso .workout-type-badge { background: rgba(52,152,219,0.2); color: var(--azul); }
+
+  .workout-body { padding: 16px 18px; }
+
+  .workout-focus {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris-claro);
+    margin-bottom: 12px;
+  }
+
+  .exercise-list { list-style: none; }
+
+  .exercise-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #333;
+    font-size: 13px;
+  }
+
+  .exercise-item:last-child { border-bottom: none; }
+
+  .ex-name { color: var(--crema); font-weight: 500; flex: 1; }
+  .ex-sets {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    color: var(--rojo);
+    white-space: nowrap;
+  }
+
+  .ex-note { font-size: 11px; color: var(--gris-claro); display: block; margin-top: 2px; }
+
+  /* CONSEJOS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .tip-card {
+    background: var(--gris);
+    border-radius: 8px;
+    padding: 18px;
+    border: 1px solid #333;
+  }
+
+  .tip-icon { font-size: 26px; margin-bottom: 10px; }
+  .tip-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--crema); }
+  .tip-text { font-size: 12px; color: var(--gris-claro); line-height: 1.6; }
+
+  /* PROGRESIÓN */
+  .progress-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .progress-table th {
+    background: var(--rojo);
+    color: white;
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .progress-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #2a2a2a;
+    color: var(--crema);
+    vertical-align: top;
+  }
+
+  .progress-table tr:nth-child(even) td { background: #1a1a1a; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--gris-claro);
+    font-size: 12px;
+    border-top: 1px solid #1e1e1e;
+  }
+
+  .footer strong { color: var(--rojo); }
+
+  @media (max-width: 600px) {
+    .section { padding: 36px 20px; }
+    .hero { padding: 40px 20px 36px; }
+    .meal-row { grid-template-columns: 90px 1fr auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Plan Personalizado · Valencia</div>
+  <h1>TU PLAN<br><span>FITNESS</span><br>COMPLETO</h1>
+  <p class="hero-sub">Diseñado para ti: 33 años, 188 cm, 115 kg → meta 95 kg. Con base deportiva (tenis/béisbol), presupuesto ajustado y acceso a Viva Gym.</p>
+  <div class="stats-row">
+    <div class="stat-chip"><div class="num">115</div><div class="lbl">Peso actual (kg)</div></div>
+    <div class="stat-chip"><div class="num">95</div><div class="lbl">Peso objetivo (kg)</div></div>
+    <div class="stat-chip"><div class="num">188</div><div class="lbl">Altura (cm)</div></div>
+    <div class="stat-chip"><div class="num">-20 kg</div><div class="lbl">Meta de pérdida</div></div>
+    <div class="stat-chip"><div class="num">~5-6</div><div class="lbl">Meses estimados</div></div>
+  </div>
+</div>
+
+<div style="max-width:960px; margin:0 auto;">
+
+<!-- PRINCIPIOS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">Principios del Plan</span>
+  </div>
+
+  <div class="alert-box">
+    <strong>⚠️ Importante:</strong> Este plan es orientativo. Antes de comenzar una dieta hipocalórica, idealmente consulta con tu médico de cabecera, especialmente si tienes hipertensión u otras condiciones. Con 33 años y base deportiva estás en muy buena posición — tu cuerpo <em>recuerda</em> el movimiento ("muscle memory").
+  </div>
+
+  <div class="principles-grid">
+    <div class="principle-card">
+      <div class="icon">🔥</div>
+      <h4>Déficit calórico moderado</h4>
+      <p>~300–500 kcal por debajo de tu gasto. Perder rápido quema músculo — y eso es lo que queremos evitar.</p>
+    </div>
+    <div class="principle-card">
+      <div class="icon">💪</div>
+      <h4>Proteína alta</h4>
+      <p>2g por kg de peso corporal (~200g/día). Fundamental para conservar y ganar músculo a largo plazo.</p>
+    </div>
+    <div class="principle-card">
+      <div class="icon">🏋️</div>
+      <h4>Fuerza primero</h4>
+      <p>El músculo es tu inversión de vejez. Más músculo = más metabolismo basal = más fácil mantener el peso.</p>
+    </div>
+    <div class="principle-card">
+      <div class="icon">💰</div>
+      <h4>Bajo coste</h4>
+      <p>Huevos, avena, arroz, legumbres, pollo y atún. Los alimentos más baratos son los más efectivos.</p>
+    </div>
+    <div class="principle-card">
+      <div class="icon">⏱️</div>
+      <h4>Progresión gradual</h4>
+      <p>Las primeras 4 semanas son de adaptación. No te frustres si el peso no baja rápido al principio.</p>
+    </div>
+    <div class="principle-card">
+      <div class="icon">😴</div>
+      <h4>Sueño y recuperación</h4>
+      <p>7–8h de sueño no son opcionales. Es cuando el cuerpo construye músculo y regula el hambre.</p>
+    </div>
+  </div>
+</div>
+
+<!-- DIETA -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Plan de Alimentación Semanal</span>
+  </div>
+
+  <div class="alert-box">
+    <strong>💡 Meta calórica:</strong> ~2.100–2.300 kcal/día · ~200g proteína · ~220g carbohidratos · ~65g grasa. Agua: mínimo 3 litros al día. El patrón de los 7 días alterna entre días de entreno (más carbos) y descanso (menos carbos, más proteína).
+  </div>
+
+  <!-- LUNES -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-name">Lunes · Día de Fuerza</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="day-kcal">~2.250 kcal</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+    </div>
+    <div class="day-body open">
+      <div class="meal-row">
+        <div class="meal-time">7:30 · Desayuno</div>
+        <div>
+          <div class="meal-name">Avena con huevos revueltos</div>
+          <div class="meal-detail">80g avena con agua + 1 plátano + 3 huevos revueltos con aceite de oliva (1 cdta)</div>
+        </div>
+        <div class="meal-kcal">~550</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">10:30 · Media mañana</div>
+        <div>
+          <div class="meal-name">Snack proteico</div>
+          <div class="meal-detail">200g yogur natural (0% o desnatado) + 1 lata atún al natural (80g)</div>
+        </div>
+        <div class="meal-kcal">~230</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">14:00 · Comida</div>
+        <div>
+          <div class="meal-name">Arroz con pollo y verduras</div>
+          <div class="meal-detail">150g arroz cocido + 200g pechuga de pollo a la plancha + ensalada grande (lechuga, tomate, pepino) con 1 cdta aceite</div>
+        </div>
+        <div class="meal-kcal">~650</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">17:30 · Pre-entreno</div>
+        <div>
+          <div class="meal-name">Tostada con atún</div>
+          <div class="meal-detail">2 tostadas de pan integral + 1 lata de atún + 1 manzana o naranja</div>
+        </div>
+        <div class="meal-kcal">~340</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">21:00 · Cena</div>
+        <div>
+          <div class="meal-name">Tortilla con legumbres</div>
+          <div class="meal-detail">Tortilla de 4 claras + 1 huevo entero + 150g lentejas cocidas + ensalada verde</div>
+        </div>
+        <div class="meal-kcal">~480</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARTES -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-name">Martes · Día de Fuerza</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="day-kcal">~2.200 kcal</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="meal-row">
+        <div class="meal-time">7:30 · Desayuno</div>
+        <div>
+          <div class="meal-name">Tostadas con huevo y fruta</div>
+          <div class="meal-detail">3 tostadas de pan integral + 2 huevos fritos (1 cdta aceite) + 1 naranja o kiwi</div>
+        </div>
+        <div class="meal-kcal">~520</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">10:30 · Media mañana</div>
+        <div>
+          <div class="meal-name">Fruta + lácteo</div>
+          <div class="meal-detail">1 plátano + 200g requesón (queso fresco batido) o yogur natural</div>
+        </div>
+        <div class="meal-kcal">~220</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">14:00 · Comida</div>
+        <div>
+          <div class="meal-name">Garbanzos con atún y verdura</div>
+          <div class="meal-detail">200g garbanzos cocidos + 2 latas atún + pimiento, tomate, cebolla en ensalada + 1 cdta aceite</div>
+        </div>
+        <div class="meal-kcal">~580</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">17:30 · Pre-entreno</div>
+        <div>
+          <div class="meal-name">Pan con pavo</div>
+          <div class="meal-detail">2 tostadas + 100g pechuga de pavo en lonchas + 1 fruta</div>
+        </div>
+        <div class="meal-kcal">~320</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">21:00 · Cena</div>
+        <div>
+          <div class="meal-name">Pollo a la plancha con verdura salteada</div>
+          <div class="meal-detail">200g pechuga + calabacín, champiñones, pimiento salteados + 100g arroz cocido</div>
+        </div>
+        <div class="meal-kcal">~560</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MIÉRCOLES -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-name">Miércoles · Descanso Activo</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="day-kcal">~2.050 kcal</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="meal-row">
+        <div class="meal-time">7:30 · Desayuno</div>
+        <div>
+          <div class="meal-name">Avena proteica</div>
+          <div class="meal-detail">70g avena + 3 claras de huevo mezcladas + 1 manzana + canela</div>
+        </div>
+        <div class="meal-kcal">~430</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">10:30 · Media mañana</div>
+        <div>
+          <div class="meal-name">Huevos duros + fruta</div>
+          <div class="meal-detail">2 huevos duros + 1 naranja</div>
+        </div>
+        <div class="meal-kcal">~200</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">14:00 · Comida</div>
+        <div>
+          <div class="meal-name">Lentejas con verdura</div>
+          <div class="meal-detail">250g lentejas cocidas + zanahoria, cebolla, apio + 100g pollo o huevo cocido + pan integral (1 rebanada)</div>
+        </div>
+        <div class="meal-kcal">~580</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">17:30 · Merienda</div>
+        <div>
+          <div class="meal-name">Yogur + frutos secos</div>
+          <div class="meal-detail">200g yogur natural + 20g nueces o almendras (un puñadito)</div>
+        </div>
+        <div class="meal-kcal">~270</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">21:00 · Cena</div>
+        <div>
+          <div class="meal-name">Merluza/bacalao al horno con ensalada</div>
+          <div class="meal-detail">250g merluza o bacalao fresco (o congelado, más barato) con limón + ensalada abundante</div>
+        </div>
+        <div class="meal-kcal">~570</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUEVES -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-name">Jueves · Día de Fuerza</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="day-kcal">~2.250 kcal</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="meal-row">
+        <div class="meal-time">7:30 · Desayuno</div>
+        <div>
+          <div class="meal-name">Huevos con avena</div>
+          <div class="meal-detail">80g avena cocida con agua + 3 huevos revueltos + 1 plátano</div>
+        </div>
+        <div class="meal-kcal">~550</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">10:30 · Media mañana</div>
+        <div>
+          <div class="meal-name">Atún con tostadas</div>
+          <div class="meal-detail">1 lata atún + 2 tostadas integrales</div>
+        </div>
+        <div class="meal-kcal">~260</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">14:00 · Comida</div>
+        <div>
+          <div class="meal-name">Pasta integral con carne magra</div>
+          <div class="meal-detail">150g pasta integral cocida + 150g carne picada de pavo o ternera magra + tomate natural triturado + verduras</div>
+        </div>
+        <div class="meal-kcal">~660</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">17:30 · Pre-entreno</div>
+        <div>
+          <div class="meal-name">Fruta + yogur</div>
+          <div class="meal-detail">1 plátano + 200g yogur natural (0%)</div>
+        </div>
+        <div class="meal-kcal">~240</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">21:00 · Cena</div>
+        <div>
+          <div class="meal-name">Tortilla de claras con ensalada</div>
+          <div class="meal-detail">Tortilla de 5 claras + 1 huevo + 150g judías verdes + ensalada + 1 cdta aceite</div>
+        </div>
+        <div class="meal-kcal">~540</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIERNES -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-name">Viernes · Día de Fuerza</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="day-kcal">~2.200 kcal</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="meal-row">
+        <div class="meal-time">7:30 · Desayuno</div>
+        <div>
+          <div class="meal-name">Tostadas con aguacate y huevo</div>
+          <div class="meal-detail">3 tostadas integrales + ½ aguacate + 2 huevos duros + 1 fruta</div>
+        </div>
+        <div class="meal-kcal">~570</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">10:30 · Media mañana</div>
+        <div>
+          <div class="meal-name">Yogur + fruta</div>
+          <div class="meal-detail">200g yogur natural + 1 naranja o manzana</div>
+        </div>
+        <div class="meal-kcal">~190</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">14:00 · Comida</div>
+        <div>
+          <div class="meal-name">Pollo al horno con patata y verdura</div>
+          <div class="meal-detail">200g muslo o pechuga al horno + 150g patata cocida + brócoli o judías verdes</div>
+        </div>
+        <div class="meal-kcal">~620</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">17:30 · Pre-entreno</div>
+        <div>
+          <div class="meal-name">Pan con atún</div>
+          <div class="meal-detail">2 tostadas + 1 lata atún + tomate natural</div>
+        </div>
+        <div class="meal-kcal">~300</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">21:00 · Cena</div>
+        <div>
+          <div class="meal-name">Pescado con ensalada abundante</div>
+          <div class="meal-detail">250g merluza/bacalao a la plancha + ensalada mixta grande + 1 cdta aceite</div>
+        </div>
+        <div class="meal-kcal">~520</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SÁBADO -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-name">Sábado · Cardio + Fuerza ligera</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="day-kcal">~2.100 kcal</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="meal-row">
+        <div class="meal-time">8:00 · Desayuno</div>
+        <div>
+          <div class="meal-name">Avena con fruta y huevos</div>
+          <div class="meal-detail">70g avena + 1 plátano + 2 huevos revueltos</div>
+        </div>
+        <div class="meal-kcal">~490</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">11:00 · Media mañana</div>
+        <div>
+          <div class="meal-name">Fruta + frutos secos</div>
+          <div class="meal-detail">1 manzana + 25g almendras crudas</div>
+        </div>
+        <div class="meal-kcal">~230</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">14:30 · Comida</div>
+        <div>
+          <div class="meal-name">Arroz con legumbres y atún</div>
+          <div class="meal-detail">120g arroz cocido + 150g garbanzos + 2 latas atún + verdura al gusto</div>
+        </div>
+        <div class="meal-kcal">~620</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">18:00 · Merienda</div>
+        <div>
+          <div class="meal-name">Yogur proteico</div>
+          <div class="meal-detail">200g yogur griego natural (no azucarado) + 1 fruta</div>
+        </div>
+        <div class="meal-kcal">~220</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">21:00 · Cena</div>
+        <div>
+          <div class="meal-name">Huevos con verduras y pavo</div>
+          <div class="meal-detail">3 huevos + 100g pavo + champiñones, espinacas salteados</div>
+        </div>
+        <div class="meal-kcal">~540</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOMINGO -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDay(this)">
+      <span class="day-name">Domingo · Descanso Total</span>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="day-kcal">~2.000 kcal</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="meal-row">
+        <div class="meal-time">9:00 · Desayuno</div>
+        <div>
+          <div class="meal-name">Desayuno tranquilo</div>
+          <div class="meal-detail">3 tostadas integrales + 2 huevos + 1 vaso leche semidesnatada o bebida vegetal + fruta</div>
+        </div>
+        <div class="meal-kcal">~520</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">12:00 · Media mañana</div>
+        <div>
+          <div class="meal-name">Fruta variada</div>
+          <div class="meal-detail">2 piezas de fruta de temporada (naranja, manzana, pera...)</div>
+        </div>
+        <div class="meal-kcal">~150</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">14:30 · Comida</div>
+        <div>
+          <div class="meal-name">Cocido / potaje casero</div>
+          <div class="meal-detail">Potaje de garbanzos o lentejas con verdura + carne magra o pollo + 1 rebanada pan integral</div>
+        </div>
+        <div class="meal-kcal">~650</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">17:30 · Merienda</div>
+        <div>
+          <div class="meal-name">Yogur + nueces</div>
+          <div class="meal-detail">200g yogur natural + 20g nueces</div>
+        </div>
+        <div class="meal-kcal">~240</div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-time">21:00 · Cena</div>
+        <div>
+          <div class="meal-name">Ensalada completa de atún</div>
+          <div class="meal-detail">Lechuga, tomate, pepino, zanahoria + 2 latas atún + 2 huevos duros + 1 cdta aceite</div>
+        </div>
+        <div class="meal-kcal">~440</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RUTINA -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">Rutina Semanal en el Gimnasio</span>
+  </div>
+
+  <div class="alert-box">
+    <strong>📋 Estructura:</strong> 4 días de fuerza (Lun/Mar/Jue/Vie) + 1 cardio ligero (Sáb) + 2 descanso. Todos los ejercicios en máquinas o con mancuernas — ideal para principiante en gym. Las primeras 2 semanas reduce los pesos al 60% de lo que creas que puedes, domina la técnica antes que el peso.
+  </div>
+
+  <div class="week-grid">
+
+    <div class="workout-card">
+      <div class="workout-header fuerza">
+        <div class="workout-day-name">LUNES</div>
+        <span class="workout-type-badge">Fuerza A</span>
+      </div>
+      <div class="workout-body">
+        <div class="workout-focus">Pecho + Tríceps + Hombro</div>
+        <ul class="exercise-list">
+          <li class="exercise-item">
+            <span class="ex-name">Press en máquina pecho<span class="ex-note">Pausa 1s en contracción</span></span>
+            <span class="ex-sets">4×10</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Aperturas en máquina (pec deck)<span class="ex-note">Amplitud completa, sin bloquear</span></span>
+            <span class="ex-sets">3×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Press hombro en máquina<span class="ex-note">No encorvar la espalda</span></span>
+            <span class="ex-sets">3×10</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Elevaciones laterales mancuerna<span class="ex-note">Peso ligero, codos ligeramente flexionados</span></span>
+            <span class="ex-sets">3×15</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Extensión tríceps polea alta<span class="ex-note">Codos fijos al costado</span></span>
+            <span class="ex-sets">4×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Cardio final: bici o caminata<span class="ex-note">15 min moderado</span></span>
+            <span class="ex-sets">15'</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="workout-card">
+      <div class="workout-header fuerza">
+        <div class="workout-day-name">MARTES</div>
+        <span class="workout-type-badge">Fuerza B</span>
+      </div>
+      <div class="workout-body">
+        <div class="workout-focus">Espalda + Bíceps</div>
+        <ul class="exercise-list">
+          <li class="exercise-item">
+            <span class="ex-name">Jalón en polea al pecho<span class="ex-note">Pecho fuera, codos hacia abajo</span></span>
+            <span class="ex-sets">4×10</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Remo en máquina (cable o martillo)<span class="ex-note">Tira con codos, no con manos</span></span>
+            <span class="ex-sets">4×10</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Pullover en polea (o máquina)<span class="ex-note">Gran ejercicio para dorsales</span></span>
+            <span class="ex-sets">3×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Curl bíceps con mancuernas<span class="ex-note">Alternando, sin balanceo</span></span>
+            <span class="ex-sets">4×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Curl martillo<span class="ex-note">Trabaja braquial y antebrazo</span></span>
+            <span class="ex-sets">3×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Cardio: elíptica<span class="ex-note">15 min moderado</span></span>
+            <span class="ex-sets">15'</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="workout-card">
+      <div class="workout-header descanso">
+        <div class="workout-day-name">MIÉRCOLES</div>
+        <span class="workout-type-badge">Descanso activo</span>
+      </div>
+      <div class="workout-body">
+        <div class="workout-focus">Recuperación + Movilidad</div>
+        <ul class="exercise-list">
+          <li class="exercise-item">
+            <span class="ex-name">Caminata 30–40 min<span class="ex-note">Paseo por el barrio o parque</span></span>
+            <span class="ex-sets">30–40'</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Estiramientos generales<span class="ex-note">Cuádriceps, isquiotibiales, espalda, pecho</span></span>
+            <span class="ex-sets">15'</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Opción: yoga o movilidad en YouTube<span class="ex-note">"Movilidad para principiantes"</span></span>
+            <span class="ex-sets">20'</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="workout-card">
+      <div class="workout-header fuerza">
+        <div class="workout-day-name">JUEVES</div>
+        <span class="workout-type-badge">Fuerza C</span>
+      </div>
+      <div class="workout-body">
+        <div class="workout-focus">Piernas + Glúteo</div>
+        <ul class="exercise-list">
+          <li class="exercise-item">
+            <span class="ex-name">Prensa de piernas (máquina)<span class="ex-note">Pies al ancho de hombros, baja 90° rodilla</span></span>
+            <span class="ex-sets">4×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Extensión de cuádriceps (máquina)<span class="ex-note">Sin bloquear rodilla arriba</span></span>
+            <span class="ex-sets">3×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Curl femoral tumbado (máquina)<span class="ex-note">Isquiotibiales — muy importantes</span></span>
+            <span class="ex-sets">3×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Hip thrust en banco con barra o mancuernas<span class="ex-note">Glúteo máximo — imprescindible</span></span>
+            <span class="ex-sets">4×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Gemelos en máquina o escalón<span class="ex-note">Amplitud total</span></span>
+            <span class="ex-sets">4×15</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Cardio: bici estática<span class="ex-note">10–15 min suave tras piernas</span></span>
+            <span class="ex-sets">10–15'</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="workout-card">
+      <div class="workout-header fuerza">
+        <div class="workout-day-name">VIERNES</div>
+        <span class="workout-type-badge">Fuerza D</span>
+      </div>
+      <div class="workout-body">
+        <div class="workout-focus">Hombro + Core + Full body</div>
+        <ul class="exercise-list">
+          <li class="exercise-item">
+            <span class="ex-name">Press militar en máquina<span class="ex-note">Espalda pegada al respaldo</span></span>
+            <span class="ex-sets">4×10</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Remo al cuello con polea<span class="ex-note">Codos por encima de manos</span></span>
+            <span class="ex-sets">3×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Plancha abdominal<span class="ex-note">4 series de 30–45 segundos</span></span>
+            <span class="ex-sets">4×40"</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Crunch en máquina o suelo<span class="ex-note">Lento y controlado</span></span>
+            <span class="ex-sets">3×15</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Elevación de piernas tumbado<span class="ex-note">Sin arquear la espalda</span></span>
+            <span class="ex-sets">3×12</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Cardio final: caminata inclinada cinta<span class="ex-note">Inclinación 10–12%, 20 min</span></span>
+            <span class="ex-sets">20'</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="workout-card">
+      <div class="workout-header cardio">
+        <div class="workout-day-name">SÁBADO</div>
+        <span class="workout-type-badge">Cardio</span>
+      </div>
+      <div class="workout-body">
+        <div class="workout-focus">Cardio moderado + Movilidad</div>
+        <ul class="exercise-list">
+          <li class="exercise-item">
+            <span class="ex-name">Caminata rápida o trotecillo suave<span class="ex-note">40 min. No necesitas ir al gym — puede ser al aire libre</span></span>
+            <span class="ex-sets">40'</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">O: elíptica en gym<span class="ex-note">Nivel moderado, que puedas hablar</span></span>
+            <span class="ex-sets">30'</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Estiramientos completos<span class="ex-note">Todo el cuerpo, 10 min</span></span>
+            <span class="ex-sets">10'</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="workout-card" style="grid-column: 1 / -1;">
+      <div class="workout-header descanso">
+        <div class="workout-day-name">DOMINGO</div>
+        <span class="workout-type-badge">Descanso total</span>
+      </div>
+      <div class="workout-body">
+        <div class="workout-focus">Recuperación completa</div>
+        <ul class="exercise-list">
+          <li class="exercise-item">
+            <span class="ex-name">No hay ejercicio programado</span>
+            <span class="ex-sets">✓</span>
+          </li>
+          <li class="exercise-item">
+            <span class="ex-name">Come bien, duerme bien, prepara la comida de la semana<span class="ex-note">El "meal prep" del domingo te ahorra dinero y tentaciones</span></span>
+            <span class="ex-sets">🍳</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROGRESIÓN -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">Plan de Progresión por Fases</span>
+  </div>
+
+  <table class="progress-table">
+    <thead>
+      <tr>
+        <th>Fase</th>
+        <th>Semanas</th>
+        <th>Enfoque</th>
+        <th>Ajuste en rutina</th>
+        <th>Meta de peso</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Adaptación</strong></td>
+        <td>1–4</td>
+        <td>Aprender técnica, activar el metabolismo, crear hábito</td>
+        <td>Pesos ligeros, 60–70% del máximo. Descanso 90" entre series</td>
+        <td>~112–113 kg</td>
+      </tr>
+      <tr>
+        <td><strong>Construcción</strong></td>
+        <td>5–10</td>
+        <td>Ganar músculo y perder grasa simultáneamente (recomposición)</td>
+        <td>Subir peso gradualmente. Descanso 60–75" entre series</td>
+        <td>~108–109 kg</td>
+      </tr>
+      <tr>
+        <td><strong>Intensificación</strong></td>
+        <td>11–18</td>
+        <td>Mayor quema de grasa manteniendo masa muscular</td>
+        <td>Añadir superseries en algunos ejercicios. Más cardio LISS</td>
+        <td>~102–104 kg</td>
+      </tr>
+      <tr>
+        <td><strong>Meta</strong></td>
+        <td>19–24</td>
+        <td>Llegar a 95 kg con buena composición corporal</td>
+        <td>Revisar dieta con un profesional, ajustar calorías</td>
+        <td>~95 kg</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CONSEJOS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">Claves Para el Éxito</span>
+  </div>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🛒</div>
+      <div class="tip-title">Lista de la compra económica</div>
+      <div class="tip-text">Huevos, avena, arroz, pasta integral, lentejas, garbanzos, pollo congelado, atún en lata, yogur natural, leche, verdura de temporada (calabacín, espinacas, zanahoria), frutas básicas. Por menos de 50€/semana cubres todo.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⏳</div>
+      <div class="tip-title">El tiempo en el gym</div>
+      <div class="tip-text">No hace falta estar 2 horas. 50–65 minutos bien aprovechados son más que suficientes. Calienta 5 min, trabaja fuerte, estira al final.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📊</div>
+      <div class="tip-title">Pesarte correctamente</div>
+      <div class="tip-text">Pésate el mismo día cada semana, por la mañana, en ayunas y tras ir al baño. No a diario — las fluctuaciones normales te desanimarán innecesariamente.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🏃</div>
+      <div class="tip-title">Tu base deportiva es un superpoder</div>
+      <div class="tip-text">Jugaste a tenis y béisbol a nivel competitivo. Tu coordinación, capacidad cardiovascular y mentalidad de atleta vuelven rápido. En 4–6 semanas notarás una diferencia enorme respecto a alguien sin ese historial.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💧</div>
+      <div class="tip-title">Hidratación</div>
+      <div class="tip-text">3+ litros de agua al día. El hambre muchas veces es sed. Un vaso de agua antes de cada comida reduce el apetito y ayuda en la digestión.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🧓</div>
+      <div class="tip-title">Invertir en tu vejez</div>
+      <div class="tip-text">A partir de los 30 se pierde ~3–5% de masa muscular por década (sarcopenia). El entrenamiento de fuerza es la única forma probada de frenarlo. Cada kilo de músculo que ganes hoy es calidad de vida a los 60–70.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚫</div>
+      <div class="tip-title">Lo que evitar</div>
+      <div class="tip-text">Refrescos, bollería, comida procesada, alcohol en exceso, saltarse el desayuno. No tienes que ser perfecto — pero 80% de adherencia es suficiente para ver grandes resultados.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🍳</div>
+      <div class="tip-title">Meal prep dominical</div>
+      <div class="tip-text">Los domingos: coce 2–3 tazas de arroz/lentejas, asa 4–5 pechugas, prepara huevos duros. 1 hora de preparación = comer bien toda la semana sin estrés ni tentaciones.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  Plan elaborado para <strong>33 años · 188 cm · 115 kg → 95 kg</strong> · Viva Gym Alfafar, Valencia<br>
+  Este plan es orientativo y no sustituye la consulta con un profesional de la salud o nutricionista.
+</div>
+
+<script>
+  function toggleDay(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    header.classList.toggle('open', !isOpen);
+    body.classList.toggle('open', !isOpen);
+  }
+
+  // Abrir el primero por defecto
+  document.querySelectorAll('.day-header')[0].classList.add('open');
+</script>
+</body>
+</html>
